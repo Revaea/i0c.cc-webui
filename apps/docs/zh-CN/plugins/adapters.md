@@ -152,3 +152,5 @@ pnpm plugins:check
 - 统计存储：`plugins/store/postgres`、`plugins/store/d1`。
 
 这些命令只检查源码和构建。数据库更新与外部部署仍要分别确认目标后执行。
+
+Cosmos DB for NoSQL 的实现位于 `packages/database-cosmos`、`plugins/repository/cosmos` 和 `plugins/store/cosmos`。配置使用同分区事务与 ETag，统计使用逐项 TTL 和有预算限制的查询。`packages/analytics-domain/src/aggregation.ts` 由 D1 和 Cosmos 共用，保持报表口径一致。Cosmos 未声明永久聚合或重建能力；其重建方法返回 `rebuilt: false`。

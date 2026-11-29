@@ -18,6 +18,7 @@ Nami 早期有不少非敏感设置也放在环境变量里，改一次配置就
 | `NAMI_SECRET` | 始终 | Session、首次初始化、快照、统计和归因签名 |
 | `DATABASE_URL` | 使用 PostgreSQL 保存规则或统计 | 仅服务端读取的 PostgreSQL 连接地址 |
 | `CLOUDFLARE_D1_API_TOKEN` | WebUI 通过 Cloudflare API 访问 D1 | 仅服务端读取的 D1 读写 Token |
+| `AZURE_COSMOS_KEY` | Cosmos DB 保存规则或统计 | 仅服务端可见的 Cosmos DB 账户密钥 |
 | `NEXTAUTH_URL` | Auth.js 无法正确判断公开地址 | 覆盖 WebUI 的公开 URL，通常不需要手动填写 |
 
 WebUI 是唯一连接数据库的应用。不要把 `DATABASE_URL` 或 D1 Token 配给 Runtime。
@@ -69,3 +70,5 @@ Runtime 和 WebUI 的值必须完全相同，且至少 32 个字符。Cloudflare
 4. 重新登录 WebUI，并验证快照和统计投递。
 
 轮换会让现有 WebUI Session 失效。新旧值混用时，Runtime 会拒绝快照，Collector 也会拒绝统计事件。
+
+Cosmos DB 的 endpoint、databaseId、containerIds 和密钥绑定名在 `webui.cosmos` 中配置，实际密钥只放在 WebUI 和初始化终端的环境里。Runtime 不接收 Cosmos 凭据。

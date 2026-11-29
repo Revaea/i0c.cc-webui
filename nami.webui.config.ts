@@ -71,6 +71,17 @@ export const webUiPluginInstallations = defineWebUiPluginInstallations({
         )
       },
     },
+    {
+      ...webUiPluginDescriptors.analyticsStores[2],
+      create: async ({ declaration, readEnvironment }) => {
+        const { createCosmosAnalyticsStore } = await import("@nami/plugin-analytics-store-cosmos/store")
+        const { resolveCosmosAnalyticsStoreConfig } = await import("@nami/plugin-analytics-store-cosmos/config")
+        return createCosmosAnalyticsStore(
+          resolveCosmosAnalyticsStoreConfig(declaration.config),
+          await resolveConfiguredCosmosContainer("analytics", readEnvironment),
+        )
+      },
+    },
   ],
 })
 
@@ -78,6 +89,10 @@ async function createConfiguredDataRepository(
   context: WebUiDataRepositoryCreateContext,
 ) {
   const repository = bootstrapConfig.data.repository
+  if (repository.provider === "cosmos") {
+    const { createCosmosDataRepository } = await import("@nami/plugin-data-repository-cosmos/repository")
+    return createCosmosDataRepository(await resolveConfiguredCosmosContainer("dataRepository", context.readEnvironment))
+  }
   if (repository.provider === "postgres") {
     const { createPostgresDataRepository } = await import(
       "@nami/plugin-data-repository-postgres/repository"
@@ -150,4 +165,20 @@ function isD1Database(value: unknown): value is D1Database {
     && typeof value.batch === "function"
     && "exec" in value
     && typeof value.exec === "function"
+}
+
+async function resolveConfiguredCosmosContainer(
+  purpose: "analytics" | "dataRepository",
+  readEnvironment: (name: string) => string | undefined,
+) {
+  const config = bootstrapConfig.webui.cosmos
+  if (!config) throw new Error("Configure bootstrapConfig.webui.cosmos before using Cosmos DB")
+  const { getCosmosContainer } = await import("@nami/database-cosmos")
+  return getCosmosContainer({
+    endpoint: config.endpoint,
+    key: readEnvironment(config.keyBinding)?.trim() ?? "",
+    databaseId: config.databaseId,
+    containerId: config.containerIds[purpose],
+    requestTimeoutMs: config.requestTimeoutMs,
+  })
 }

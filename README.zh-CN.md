@@ -8,7 +8,7 @@ Nami 是一个个人边缘重定向实验项目，包含数据库驱动的控制
 
 - 从 Cloudflare Workers、Vercel Edge Functions 或 Netlify Edge Functions 中选择一个 Runtime 适配器部署。
 - 通过 Next.js WebUI 管理实例配置与重定向规则。
-- 默认使用 PostgreSQL 保存可编辑数据与统计，也可以选择 Cloudflare D1 适配器。
+- 默认使用 PostgreSQL 保存可编辑数据与统计，也可以选择 Cloudflare D1 或 Azure Cosmos DB for NoSQL 适配器。
 - 由 WebUI 提供经过校验的快照，让 Runtime 不接收数据库凭据。
 - 在构建期组合数据源、Repository、统计、Feature 与平台适配器。
 

@@ -15,7 +15,7 @@
     "assets:check": "tsx scripts/assets/sync-brand-assets.ts --check",
     "config:check": "pnpm --filter @nami/config check",
     "plugin:create": "node packages/plugin-sdk/scripts/create-plugin.mjs",
-    "plugins:check": "pnpm --filter @nami/analytics-domain check && pnpm --filter @nami/database-d1 check && pnpm --filter @nami/database-d1 test && pnpm --filter @nami/database-postgres check && pnpm --filter @nami/database-postgres test && pnpm --filter @nami/plugin-api check && pnpm --filter @nami/plugin-sdk check && pnpm --filter @nami/plugin-sdk test && pnpm --filter @nami/plugin-testkit check && pnpm --filter @nami/plugin-testkit test && pnpm --filter @nami/plugin-catalog check && pnpm --filter @nami/plugin-catalog test && pnpm --filter @nami/runtime-build check && pnpm --filter @nami/runtime-build test && pnpm --filter @nami/runtime-host check && pnpm --filter @nami/runtime-host test && pnpm --filter @nami/runtime-fixture-external check && pnpm --filter @nami/runtime-fixture-external test && pnpm --workspace-concurrency=1 --filter \"./plugins/**\" check && pnpm --workspace-concurrency=1 --filter \"./plugins/**\" test && pnpm plugins:boundaries",
+    "plugins:check": "pnpm --filter @nami/database-cosmos check && pnpm --filter @nami/analytics-domain check && pnpm --filter @nami/database-d1 check && pnpm --filter @nami/database-d1 test && pnpm --filter @nami/database-postgres check && pnpm --filter @nami/database-postgres test && pnpm --filter @nami/plugin-api check && pnpm --filter @nami/plugin-sdk check && pnpm --filter @nami/plugin-sdk test && pnpm --filter @nami/plugin-testkit check && pnpm --filter @nami/plugin-testkit test && pnpm --filter @nami/plugin-catalog check && pnpm --filter @nami/plugin-catalog test && pnpm --filter @nami/runtime-build check && pnpm --filter @nami/runtime-build test && pnpm --filter @nami/runtime-host check && pnpm --filter @nami/runtime-host test && pnpm --filter @nami/runtime-fixture-external check && pnpm --filter @nami/runtime-fixture-external test && pnpm --workspace-concurrency=1 --filter \"./plugins/**\" check && pnpm --workspace-concurrency=1 --filter \"./plugins/**\" test && pnpm plugins:boundaries",
     "plugins:boundaries": "node packages/plugin-testkit/scripts/check-boundaries.mjs",
     "runtime:check": "pnpm --filter nami-runtime check",
     "runtime:test": "pnpm --filter nami-runtime test",
@@ -48,6 +48,9 @@
     "build:cf": "pnpm runtime:build:cf && node scripts/runtime/prepare-cloudflare-root.mjs"
   },
   "devDependencies": {
+    "@nami/database-cosmos": "workspace:*",
+    "@nami/plugin-analytics-store-cosmos": "workspace:*",
+    "@nami/plugin-data-repository-cosmos": "workspace:*",
     "@nami/analytics-domain": "workspace:*",
     "@nami/config": "workspace:*",
     "@nami/database-d1": "workspace:*",

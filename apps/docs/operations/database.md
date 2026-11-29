@@ -54,3 +54,14 @@ D1 uses two independent databases: one for rules and settings, and another for a
 The source and database tooling still use **schema migration** for a new table, column, index, or constraint. This guide calls that a database update to distinguish it from moving application data between PostgreSQL and D1.
 
 When changing database products, the initialization and update commands only prepare the destination structure. Existing rules, revisions, and analytics need a separate export, conversion, import, verification, and rollback plan.
+
+## Cosmos DB containers
+
+Create a Cosmos DB for NoSQL account and database as described in [prepare the database](/deployment/databases#use-azure-cosmos-db-for-nosql), then initialize the selected containers with `pnpm database:init`. Commands use `webui.cosmos` and `AZURE_COSMOS_KEY`; they do not create accounts or databases or change provisioned throughput.
+
+| Database | Data it owns | Command |
+| --- | --- | --- |
+| Cosmos DB | Rules, settings, and revisions | `pnpm database:update cosmos repository` |
+| Cosmos DB | Analytics events, attribution, and metadata | `pnpm database:update cosmos analytics` |
+
+Containers use `/pk`; analytics requires `defaultTtl: -1`, while the repository disables TTL. The tooling initializes and checks versions and container purpose. It does not replace incompatible containers or migrate data from other products.

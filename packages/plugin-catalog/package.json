@@ -16,6 +16,8 @@
     "test": "tsx --test tests/**/*.test.ts"
   },
   "dependencies": {
+    "@nami/plugin-analytics-store-cosmos": "workspace:*",
+    "@nami/plugin-data-repository-cosmos": "workspace:*",
     "@nami/plugin-api": "workspace:*",
     "@nami/plugin-analytics-sink-http": "workspace:*",
     "@nami/plugin-analytics-store-d1": "workspace:*",

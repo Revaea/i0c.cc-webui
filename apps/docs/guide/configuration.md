@@ -67,7 +67,7 @@ This means “read the secret from `NAMI_SECRET` at runtime.” It does not stor
 
 Some values must exist before an application can read the database, so they remain in `packages/config/src/defaults.ts`:
 
-- whether PostgreSQL, D1, or GitHub stores rules and settings;
+- whether PostgreSQL, D1, Cosmos DB, or GitHub stores rules and settings;
 - whether the Runtime reads an HTTP Snapshot or GitHub Raw;
 - which analytics storage plugin is bundled;
 - D1 Account and Database IDs;
@@ -78,3 +78,5 @@ The application reads these choices at startup; together they form the bootstrap
 The WebUI validates a save against the shared Schema and every installed plugin requirement. Fix the named section when a field is rejected. Revision checks also prevent an old browser tab from silently overwriting a newer saved version.
 
 For the everyday analytics view, continue with [read analytics](/guide/analytics).
+
+Cosmos DB connection metadata also belongs in startup configuration under `webui.cosmos`, with the key bound through `AZURE_COSMOS_KEY`. See [prepare the database](/deployment/databases#use-azure-cosmos-db-for-nosql) for switching instructions.

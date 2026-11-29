@@ -69,6 +69,11 @@ export function createInitialDocuments(
     input.analyticsEnabled && bootstrapConfig.webui.analyticsStore.provider === "d1",
   );
   setPluginEnabled(config, "@nami/feature-bot-classifier", input.analyticsEnabled);
+  setPluginEnabled(
+    config,
+    "@nami/analytics-store-cosmos",
+    input.analyticsEnabled && bootstrapConfig.webui.analyticsStore.provider === "cosmos",
+  );
 
   const configContent = `${JSON.stringify(config, null, 2)}\n`;
   const parsedConfig = parseDataConfig(configContent);

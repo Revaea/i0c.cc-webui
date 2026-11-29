@@ -152,3 +152,5 @@ Use current implementations as working references:
 - analytics storage: `plugins/store/postgres`, `plugins/store/d1`.
 
 These commands check source and build output only. Database updates and external deployment still require their own confirmed targets.
+
+The Cosmos DB for NoSQL implementation lives in `packages/database-cosmos`, `plugins/repository/cosmos`, and `plugins/store/cosmos`. Configuration uses same-partition transactions and ETags; analytics uses per-item TTL and bounded queries. D1 and Cosmos share `packages/analytics-domain/src/aggregation.ts` for report calculations. Cosmos does not advertise permanent aggregate or rebuild capabilities; its rebuild method returns `rebuilt: false`.

@@ -21,13 +21,15 @@ Nami 支持几种数据库和边缘平台，但它们不是一份必须全部完
 
 公开域名应该指向 Runtime。例如管理界面使用 `admin.example.com`，真正分享给访客的地址使用 `go.example.com`。
 
-## PostgreSQL 还是 D1
+## 选择数据库
 
 **第一次部署优先选 PostgreSQL。** 一个数据库就能保存可编辑数据和统计；Neon 等托管服务也能直接提供所需的连接地址。仓库默认选择 PostgreSQL，因此需要修改的启动配置最少。
 
 **想把数据放在 Cloudflare 时再选 D1。** D1 需要两个数据库：一个保存规则和设置，另一个保存统计。WebUI 如果不在 Cloudflare 上，还会通过 Cloudflare API 访问它们，因此要多配置 Account ID、Database ID 和 API Token。
 
-两种方案都只让 WebUI 连接数据库。Runtime 始终读取快照，不会拿到数据库凭据。
+**已有 Azure 资源或需要 Cosmos 免费层时，可以选择 Cosmos DB for NoSQL。** 使用一个数据库与两个共享吞吐量的容器。配置保存支持事务和版本历史，统计按需读取 181 天内的事件，查询有记录数与 RU 预算限制，适合较小的数据量。
+
+这些方案都只让 WebUI 连接数据库。Runtime 始终读取快照，不会拿到数据库凭据。
 
 ## Runtime 选哪一个
 
@@ -51,7 +53,7 @@ Nami 支持几种数据库和边缘平台，但它们不是一份必须全部完
 
 ```text
 WebUI 平台：____________________
-数据库：PostgreSQL / D1
+数据库：PostgreSQL / D1 / Cosmos DB
 Runtime 平台：Cloudflare / Vercel / Netlify
 公开 Runtime 域名：____________________
 ```

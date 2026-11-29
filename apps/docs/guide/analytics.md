@@ -57,6 +57,6 @@ Browsers may also cache permanent redirects. If a later visit never reaches the 
 
 ## Privacy and retention
 
-Events omit IP addresses, full User-Agent strings, full referrer URLs, destination URLs, raw query parameters, and raw unmatched paths. Raw events and idempotency records are retained for 181 days; hourly and daily aggregates remain available afterward.
+Events omit IP addresses, full User-Agent strings, full referrer URLs, destination URLs, raw query parameters, and raw unmatched paths. Raw events and idempotency records are retained for 181 days. PostgreSQL and D1 retain hourly and daily aggregates afterward. Cosmos DB queries retained events on demand without permanent aggregates; if a query exceeds its record or RU budget, narrow the range or adjust the budget.
 
 Use the [analytics semantics reference](/reference/analytics) when you need the exact event fields, attribution rules, sampling behavior, time buckets, or database retention contract.

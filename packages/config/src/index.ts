@@ -45,6 +45,8 @@ export type {
 export type {
   AnalyticsStoreBootstrapConfig,
   BootstrapConfig,
+  CosmosDataRepositoryBootstrapConfig,
+  CosmosWebUiBootstrapConfig,
   DataConfig,
   DataRepositoryBootstrapConfig,
   DataSourceTarget,

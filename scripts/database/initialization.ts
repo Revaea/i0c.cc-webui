@@ -10,7 +10,7 @@ import { postgresAnalyticsStoreManifest } from "@nami/plugin-analytics-store-pos
 import { createPostgresSchemaMigrationProvider } from "@nami/plugin-analytics-store-postgres/migrations"
 import type { PluginSchemaMigrationProvider } from "@nami/plugin-api"
 
-export type DatabaseProvider = "d1" | "postgres"
+export type DatabaseProvider = "cosmos" | "d1" | "postgres"
 export type DatabasePurpose = "analytics" | "repository"
 
 export interface DatabaseInitializationStep {
@@ -48,11 +48,11 @@ export function resolveDatabaseInitializationPlan(
 }
 
 export function resolveDatabaseProvider(value: string | undefined): DatabaseProvider {
-  if (value === "d1" || value === "postgres") {
+  if (value === "cosmos" || value === "d1" || value === "postgres") {
     return value
   }
   throw new TypeError(
-    "Database schema update provider must be d1 or postgres",
+    "Database schema update provider must be d1 or postgres or cosmos",
   )
 }
 
@@ -94,6 +94,19 @@ export async function createConfiguredSchemaMigrationProvider(
   step: DatabaseInitializationStep,
   options: ConfiguredProviderOptions,
 ): Promise<PluginSchemaMigrationProvider> {
+  if (step.provider === "cosmos") {
+    const config = options.config.webui.cosmos
+    if (!config) throw new Error("Configure bootstrapConfig.webui.cosmos before initializing Cosmos DB")
+    const { getCosmosContainer, createCosmosSchemaMigrationProvider } = await import("@nami/database-cosmos")
+    const container = getCosmosContainer({
+      endpoint: config.endpoint,
+      key: options.readEnvironment(config.keyBinding)?.trim() ?? "",
+      databaseId: config.databaseId,
+      containerId: config.containerIds[step.purpose === "analytics" ? "analytics" : "dataRepository"],
+      requestTimeoutMs: config.requestTimeoutMs,
+    })
+    return createCosmosSchemaMigrationProvider(container, step.purpose)
+  }
   if (step.provider === "postgres") {
     const connectionString = readPostgresConnectionString(step, options)
     return step.purpose === "repository"

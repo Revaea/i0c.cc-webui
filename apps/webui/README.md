@@ -127,7 +127,7 @@ For campaign links, an authenticated client can call `POST /api/analytics/campai
 Keep the database URL and instance secret server-only. After analytics ingestion, the WebUI
 periodically schedules retention in the background without a public maintenance endpoint or
 another deployment secret. Raw events, idempotency receipts, and upstream claims expire after
-181 days, while hourly and daily aggregates remain available. Free-plan quotas and inactivity
+181 days. PostgreSQL and D1 retain hourly and daily aggregates; Cosmos DB queries retained events on demand. Free-plan quotas and inactivity
 policies can change, so check the provider's current limits before production use.
 
 See [../docs/reference/analytics.md](../docs/reference/analytics.md) for the complete event contract, attribution behavior, schema-update order, privacy limits, delivery guarantees, and acceptance scenarios. Each Store plugin owns `schemaMigrationStatus`, `schemaMigrationPlan`, and `applySchemaMigrations`; schema updates are deliberate external writes and never run automatically during the WebUI build, startup, or health check.
@@ -173,3 +173,9 @@ Nested package-manager calls also use Corepack, so a hosting provider’s global
 ---
 
 English · [简体中文](README.zh-CN.md)
+
+## Azure Cosmos DB for NoSQL
+
+Both the repository and analytics store support `provider: "cosmos"`. Fill in the endpoint, databaseId and two containerIds under `webui.cosmos`, and set the server-only `AZURE_COSMOS_KEY`. Create a database with shared throughput first, then run `pnpm database:init` to create the containers; builds and startup never create resources. See [prepare the database](../docs/deployment/databases.md#use-azure-cosmos-db-for-nosql) for the full procedure.
+
+The Cosmos repository supports atomic saves, history and restore. Analytics uses the existing report calculations, with 181-day event retention through TTL. On-demand queries do not retain permanent aggregates and fail when configured record or RU budgets are exceeded. Switching backends does not migrate data; imported backups also need their plugin selections updated.

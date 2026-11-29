@@ -123,7 +123,7 @@ Runtime 会发送匹配流量对应的配置规则路径、入口域名、平台
 
 需要生成渠道链接时，已登录的客户端可以调用 `POST /api/analytics/campaigns`，传入 Runtime 地址、统计 ID、渠道 ID 和 1–365 天有效期。返回的签名 `_nami_via` 参数会绑定精确域名和归一化路径，并由 Runtime 在规则处理前删除。
 
-数据库地址和实例密钥必须仅保存在服务端。统计事件写入后，WebUI 会在后台低频安排数据保留，不再暴露维护端点，也不需要另一项部署密钥。原始事件、幂等收据和上游声明在 181 天后过期，小时与天级聚合继续保留。免费方案的额度和休眠策略可能变化，生产使用前请检查服务商的最新限制。
+数据库地址和实例密钥必须仅保存在服务端。统计事件写入后，WebUI 会在后台低频安排数据保留，不再暴露维护端点，也不需要另一项部署密钥。原始事件、幂等收据和上游声明在 181 天后过期。PostgreSQL 与 D1 继续保留小时和天级聚合，Cosmos DB 按需查询保留的事件。免费方案的额度和休眠策略可能变化，生产使用前请检查服务商的最新限制。
 
 完整事件契约、归因行为、Schema 更新顺序、隐私限制、投递保证和验收场景详见[统计架构文档](../docs/zh-CN/reference/analytics.md)。每个 Store 插件自己实现 `schemaMigrationStatus`、`schemaMigrationPlan` 与 `applySchemaMigrations`；Schema 更新属于明确的外部写入，WebUI 构建、启动和健康检查都不会自动执行。
 
@@ -168,3 +168,9 @@ WebUI 不会把原有非敏感环境变量作为覆盖值或回退值读取。Ve
 ---
 
 [English](README.md) · 简体中文
+
+## Azure Cosmos DB for NoSQL
+
+配置仓库和统计均可选择 `provider: "cosmos"`。在启动配置中填写 `webui.cosmos` 的 endpoint、databaseId 和两个 containerIds，并在服务端设置 `AZURE_COSMOS_KEY`。预先创建使用共享吞吐量的数据库，然后运行 `pnpm database:init` 创建容器；构建和启动不会创建资源。完整步骤见[准备数据库](../docs/zh-CN/deployment/databases.md#使用-azure-cosmos-db-for-nosql)。
+
+Cosmos 配置仓库支持原子保存、历史与回滚。统计复用现有报表口径，事件保留 181 天并由 TTL 清理；按需查询不保存永久聚合，查询超出配置的记录数或 RU 预算时会报错。跨数据库切换不会迁移旧数据，导入备份时也需调整其中的插件选择。

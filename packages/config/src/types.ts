@@ -38,7 +38,12 @@ export interface D1DataRepositoryBootstrapConfig {
   provider: "d1"
 }
 
+export interface CosmosDataRepositoryBootstrapConfig {
+  provider: "cosmos"
+}
+
 export type DataRepositoryBootstrapConfig =
+  | CosmosDataRepositoryBootstrapConfig
   | D1DataRepositoryBootstrapConfig
   | GitHubDataRepositoryBootstrapConfig
   | PostgresDataRepositoryBootstrapConfig
@@ -70,7 +75,18 @@ export interface D1WebUiBootstrapConfig {
 }
 
 export interface AnalyticsStoreBootstrapConfig {
-  provider: "d1" | "postgres"
+  provider: "cosmos" | "d1" | "postgres"
+}
+
+export interface CosmosWebUiBootstrapConfig {
+  endpoint: string
+  keyBinding: string
+  databaseId: string
+  containerIds: {
+    analytics: string
+    dataRepository: string
+  }
+  requestTimeoutMs: number
 }
 
 export interface BootstrapConfig {
@@ -81,6 +97,7 @@ export interface BootstrapConfig {
   }
   webui: {
     analyticsStore: AnalyticsStoreBootstrapConfig
+    cosmos?: CosmosWebUiBootstrapConfig
     d1: D1WebUiBootstrapConfig
     githubOAuthScope: string
   }

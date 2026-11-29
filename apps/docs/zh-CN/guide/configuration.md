@@ -67,7 +67,7 @@ description: 按 WebUI 中实际看到的分类管理 Runtime、统计、访问�
 
 有些选择必须在应用读取数据库之前就确定，因此仍留在 `packages/config/src/defaults.ts`：
 
-- 规则与设置由 PostgreSQL、D1 还是 GitHub 保存；
+- 规则与设置由 PostgreSQL、D1、Cosmos DB 还是 GitHub 保存；
 - Runtime 从 HTTP Snapshot 还是 GitHub Raw 读取数据；
 - 统计写入哪个存储插件；
 - D1 的 Account ID 和 Database ID；
@@ -78,3 +78,5 @@ description: 按 WebUI 中实际看到的分类管理 Runtime、统计、访问�
 保存设置时，WebUI 会同时检查共享 Schema 和已安装插件的要求。若页面提示某个字段无效，先修正提示中的具体分类；旧修订号也不能静默覆盖已经被其他页面保存的新版本。
 
 统计页面的日常读法见[查看统计](/zh-CN/guide/analytics)。
+
+Cosmos DB 的非敏感连接信息同样位于启动配置 `webui.cosmos`，密钥通过 `AZURE_COSMOS_KEY` 绑定；切换步骤见[准备数据库](/zh-CN/deployment/databases#使用-azure-cosmos-db-for-nosql)。

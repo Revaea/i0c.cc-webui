@@ -21,13 +21,15 @@ A minimal deployment has three parts:
 
 The public domain points to the Runtime, not the WebUI. For example, the management surface might use `admin.example.com` while visitors receive links under `go.example.com`.
 
-## PostgreSQL or D1
+## Choose a database
 
 **Choose PostgreSQL for the first deployment.** One database can hold both editable data and analytics, and hosted services such as Neon provide a usable connection string. PostgreSQL is also the repository default, so this path requires the fewest bootstrap changes.
 
 **Choose D1 when you specifically want the data in Cloudflare.** D1 uses two databases: one for rules and settings, and another for analytics. If the WebUI runs outside Cloudflare, it reaches them through the Cloudflare API, which adds an Account ID, two Database IDs, and an API token to the setup.
 
-Only the WebUI connects to either database. The Runtime always reads a snapshot and never receives database credentials.
+**Choose Cosmos DB for NoSQL when you want Azure storage or its free tier.** Use one database and two containers with shared throughput. Configuration saves support transactions and history; analytics reads up to 181 days of events on demand with record and RU budgets, making this option suitable for modest data volumes.
+
+Only the WebUI connects to these databases. The Runtime always reads a snapshot and never receives database credentials.
 
 ## Which Runtime to use
 
@@ -51,7 +53,7 @@ Before continuing, fill in these four values:
 
 ```text
 WebUI platform: ____________________
-Database: PostgreSQL / D1
+Database: PostgreSQL / D1 / Cosmos DB
 Runtime platform: Cloudflare / Vercel / Netlify
 Public Runtime domain: ____________________
 ```

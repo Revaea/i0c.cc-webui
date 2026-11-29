@@ -18,6 +18,7 @@ For a value that changes regularly and is not a credential, add a settings or co
 | `NAMI_SECRET` | Always | Sessions, first initialization, snapshot, analytics, and attribution signatures |
 | `DATABASE_URL` | PostgreSQL stores rules or analytics | Server-only PostgreSQL connection string |
 | `CLOUDFLARE_D1_API_TOKEN` | The WebUI reaches D1 through the Cloudflare API | Server-only D1 read/write token |
+| `AZURE_COSMOS_KEY` | Cosmos DB stores rules or analytics | Server-only Cosmos DB account key |
 | `NEXTAUTH_URL` | Auth.js cannot infer the public address | Override the public WebUI URL; normally unnecessary |
 
 The WebUI is the only application that connects to a database. Do not give `DATABASE_URL` or a D1 token to the Runtime.
@@ -69,3 +70,5 @@ Treat rotation as one maintenance operation rather than a WebUI-only edit:
 4. sign in again and verify snapshot and analytics delivery.
 
 Rotation invalidates existing WebUI sessions. Mixing old and new values makes the Runtime reject snapshots and the collector reject analytics events.
+
+Cosmos DB endpoint, databaseId, containerIds and the key binding name live in `webui.cosmos`. The actual key belongs only in the WebUI and initialization shell environments. The Runtime never receives Cosmos credentials.

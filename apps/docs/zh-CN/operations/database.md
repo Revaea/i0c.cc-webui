@@ -54,3 +54,14 @@ D1 使用两个独立数据库：一个保存规则和设置，一个保存统�
 源码和数据库工具仍会把新增表、字段、索引或约束称为 **Schema migration**。在这份文档里称为“数据库更新”，是为了和 PostgreSQL、D1 之间搬运业务数据区分开。
 
 真正更换数据库时，初始化和更新命令只负责准备目标结构。已有规则、修订和统计还需要单独导出、转换、导入、核对，并为失败准备回滚方案。
+
+## Cosmos DB 容器
+
+先按[准备数据库](/zh-CN/deployment/databases#使用-azure-cosmos-db-for-nosql)创建 Cosmos DB for NoSQL 账户与数据库，再由 `pnpm database:init` 初始化选中的容器。命令使用 `webui.cosmos` 和 `AZURE_COSMOS_KEY`，不会创建账户、数据库或调整吞吐量。
+
+| 数据库 | 保存的内容 | 命令 |
+| --- | --- | --- |
+| Cosmos DB | 规则、设置与修订 | `pnpm database:update cosmos repository` |
+| Cosmos DB | 统计事件、归因与元数据 | `pnpm database:update cosmos analytics` |
+
+容器使用 `/pk` 分区键；统计容器要求 `defaultTtl: -1`，配置容器关闭 TTL。工具只初始化并检查版本与容器用途，不会自动替换不兼容的容器，也不会迁移其他数据库的数据。

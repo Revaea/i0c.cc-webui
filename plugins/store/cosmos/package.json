@@ -1,0 +1,26 @@
+{
+  "name": "@nami/plugin-analytics-store-cosmos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    "./manifest": "./src/manifest.ts",
+    "./config": "./src/config.ts",
+    "./store": "./src/store.ts"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc --noEmit",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nami/analytics-domain": "workspace:*",
+    "@nami/database-cosmos": "workspace:*",
+    "@nami/plugin-api": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "typescript": "^6.0.2"
+  }
+}

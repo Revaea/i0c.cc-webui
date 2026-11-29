@@ -107,6 +107,7 @@ function resolveEffectiveDeclaration(
   if (
     pluginId === POSTGRES_ANALYTICS_STORE_PLUGIN_ID
     && !(D1_ANALYTICS_STORE_PLUGIN_ID in config.plugins)
+    && !("@nami/analytics-store-cosmos" in config.plugins)
   ) {
     return { enabled: true };
   }

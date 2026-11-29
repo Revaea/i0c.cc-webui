@@ -8,7 +8,7 @@ It is maintained for personal use and engineering experiments. It is not a hoste
 
 - Deploy one Runtime adapter for Cloudflare Workers, Vercel Edge Functions, or Netlify Edge Functions.
 - Manage instance configuration and redirect rules through a Next.js WebUI.
-- Store editable data and analytics in PostgreSQL by default, or select Cloudflare D1 adapters.
+- Store editable data and analytics in PostgreSQL by default, or select Cloudflare D1 or Azure Cosmos DB for NoSQL adapters.
 - Keep the Runtime independent from database credentials through validated WebUI snapshots.
 - Compose data sources, repositories, analytics, features, and platform adapters at build time.
 

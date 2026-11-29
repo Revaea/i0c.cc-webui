@@ -27,7 +27,7 @@ An estimate never replaces its observed value. Automation views lead with the nu
 3. the WebUI collector verifies the signature, time, and body, then writes through the selected analytics store;
 4. an authenticated WebUI query reads aggregates or retained raw events.
 
-The Runtime never connects to PostgreSQL or D1. Delivery is best effort through the provider's background-work mechanism. If the collector or database is unavailable, the redirect still completes, but that event may be lost. There is currently no durable retry queue.
+The Runtime never connects to PostgreSQL, D1, or Cosmos DB. Delivery is best effort through the provider's background-work mechanism. If the collector or database is unavailable, the redirect still completes, but that event may be lost. There is currently no durable retry queue.
 
 ## Time ranges and previous periods
 
@@ -36,7 +36,7 @@ The Runtime never connects to PostgreSQL or D1. Delivery is best effort through 
 - chart labels, tooltips, and query boundaries use the same device timezone;
 - the previous period is the equally long interval immediately before the current range.
 
-Hourly and daily aggregates remain stored in UTC. Queries whose date boundaries depend on the device timezone use retained raw events within the 181-day window so cards, trends, and dimensions cover the same interval.
+In PostgreSQL and D1, hourly and daily aggregates remain stored in UTC. Queries whose date boundaries depend on the device timezone use retained raw events within the 181-day window so cards, trends, and dimensions cover the same interval.
 
 When the previous value is zero and the current value is positive, the UI reports no previous-period requests instead of calculating a meaningless percentage. Two zero periods are shown as unchanged.
 
@@ -164,6 +164,8 @@ pnpm database:update d1 analytics
 Raw matched events, Runtime events, idempotency receipts, and expired upstream claims are retained for 181 days. Hourly and daily aggregates remain available, so 90-day trends and previous-period comparisons do not require raw requests forever. The WebUI schedules retention after successful ingestion, at most once per running instance per day.
 
 The 181-day window covers two full 90-day periods plus one day for timezone boundaries and cleanup timing. It provides source data for a manual aggregate rebuild but does not trigger one automatically.
+
+Cosmos DB uses the same report calculations without permanent aggregates. TTL expires events and upstream claims after 181 days. Rebuild inspects retained events and returns `rebuilt: false`; retention-call deletion counters are zero. Configure `webui.cosmos` and the server-only `AZURE_COSMOS_KEY`, and update structure with `pnpm database:update cosmos analytics`. Queries default to 50,000 returned records, a 5,000 RU budget and a 25-second deadline. These are per-report safety budgets, not provisioned throughput. Exceeding them fails the query instead of returning partial totals; see [Cosmos DB setup](/deployment/databases#use-azure-cosmos-db-for-nosql).
 
 ## Useful acceptance scenarios
 

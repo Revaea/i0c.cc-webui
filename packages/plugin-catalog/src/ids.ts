@@ -1,4 +1,6 @@
 export const installedPluginIds = [
+  "@nami/data-repository-cosmos",
+  "@nami/analytics-store-cosmos",
   "@nami/github-raw-source",
   "@nami/http-snapshot-source",
   "@nami/github-contents-repository",

@@ -4,6 +4,8 @@ function resolveDataRepositoryPluginId(
   repository: BootstrapConfig["data"]["repository"],
 ): string {
   switch (repository.provider) {
+    case "cosmos":
+      return "@nami/data-repository-cosmos"
     case "d1":
       return "@nami/data-repository-d1"
     case "github":
@@ -38,6 +40,13 @@ export const bootstrapConfig: BootstrapConfig = {
     },
   },
   webui: {
+    cosmos: {
+      endpoint: "",
+      keyBinding: "AZURE_COSMOS_KEY",
+      databaseId: "nami",
+      containerIds: { analytics: "analytics", dataRepository: "repository" },
+      requestTimeoutMs: 10_000,
+    },
     analyticsStore: {
       provider: "postgres",
     },
@@ -131,6 +140,10 @@ export const defaultDataConfig: DataConfig = {
     },
     "@nami/analytics-store-d1": {
       enabled: bootstrapConfig.webui.analyticsStore.provider === "d1",
+      version: 1,
+    },
+    "@nami/analytics-store-cosmos": {
+      enabled: bootstrapConfig.webui.analyticsStore.provider === "cosmos",
       version: 1,
     },
   },
